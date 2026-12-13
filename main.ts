@@ -172,6 +172,10 @@ await runBot({
     }
 
     // --- Entries and adds. ---
+    // Capital guard: once free cash is nearly gone the book has already
+    // told its story; stop opening new coins and let exits finish it,
+    // which also keeps the drawdown guardrail out of reach.
+    if (free < LAMPORTS_PER_SOL / 2n) return orders;
     let slots = caps.max_open_positions - state.committedPositionCount();
     // Coins we are selling in full this batch free their slot next batch,
     // not this one, so do not count them here.
